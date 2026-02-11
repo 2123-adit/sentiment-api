@@ -1,0 +1,77 @@
+=== DIAGNOSTIC REPORT ===
+TensorFlow Version: 2.20.0
+
+--- I. INSPECTING TOKENIZER ---
+✅ Tokenizer loaded!
+Vocabulary Size: 15799
+First 20 words in index:
+  1: <OOV>
+  2: tidak
+  3: yg
+  4: di
+  5: dan
+  6: rakyat
+  7: itu
+  8: ada
+  9: yang
+  10: ini
+  11: tuntutan
+  12: dpr
+  13: aja
+  14: bisa
+  15: ya
+  16: nya
+  17: mereka
+  18: juga
+  19: dari
+  20: kita
+
+Test Text: 'aplikasi ini sangat bagus'
+Sequence: [[1, 10, 146, 129]]
+
+Test Text: 'jelek sekali tidak berguna'
+Sequence: [[1251, 241, 2, 2259]]
+
+Test Text: 'biasa saja lumayan'
+Sequence: [[333, 148, 2330]]
+
+--- II. INSPECTING MODEL ---
+✅ Model loaded!
+Model Summary:
+Model: "sequential_2"
+┏━━━━━━━━━━┳━━━━━━━┳━━━━┓
+┃ Layer    ┃ Outp… ┃ P… ┃
+┃ (type)   ┃ Shape ┃  # ┃
+┡━━━━━━━━━━╇━━━━━━━╇━━━━┩
+│ embeddi… │ (Non… │ 1… │
+│ (Embedd… │ 30,   │    │
+│          │ 300)  │    │
+├──────────┼───────┼────┤
+│ lstm_2   │ (Non… │ 9… │
+│ (LSTM)   │ 64)   │    │
+├──────────┼───────┼────┤
+│ dense_4  │ (Non… │ 2… │
+│ (Dense)  │ 32)   │    │
+├──────────┼───────┼────┤
+│ dropout… │ (Non… │  0 │
+│ (Dropou… │ 32)   │    │
+├──────────┼───────┼────┤
+│ dense_5  │ (Non… │ 99 │
+│ (Dense)  │ 3)    │    │
+└──────────┴───────┴────┘
+ Total params: 1,595,619 
+(6.09 MB)
+ Trainable params: 1,595,619 
+(6.09 MB)
+ Non-trainable params: 0 
+(0.00 B)
+
+
+--- III. TEST PREDICTION ---
+Input Data (Padded):
+[[  1 146 129   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
+    0   0   0   0   0   0   0   0   0   0   0   0]]
+Raw Prediction Output:
+[[2.3040290e-23 2.8076025e-20 1.0000000e+00]]
+Argmax Index: 2
+Predicted Label (Assumption): Positif
